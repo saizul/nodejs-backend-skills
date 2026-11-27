@@ -1,0 +1,72 @@
+{
+  "title": "GET /products",
+  "url": "http://localhost:3000//products",
+  "socketPath": null,
+  "connections": 50,
+  "sampleInt": 1000,
+  "pipelining": 1,
+  "workers": 0,
+  "duration": 30,
+  "samples": 30,
+  "start": "2026-11-27T10:00:00.000Z",
+  "finish": "2026-11-27T10:00:30.000Z",
+  "errors": 0,
+  "timeouts": 0,
+  "mismatches": 0,
+  "non2xx": 0,
+  "resets": 0,
+  "1xx": 0,
+  "2xx": 106506,
+  "3xx": 0,
+  "4xx": 0,
+  "5xx": 0,
+  "statusCodeStats": {
+    "200": {
+      "count": 106506
+    }
+  },
+  "latency": {
+    "average": 15.6,
+    "mean": 15.6,
+    "stddev": 3.1,
+    "min": 1,
+    "max": 180,
+    "p0_001": 1,
+    "p0_01": 1,
+    "p0_1": 1,
+    "p1": 1,
+    "p2_5": 1,
+    "p10": 6.5,
+    "p25": 10.4,
+    "p50": 13,
+    "p75": 16.900000000000002,
+    "p90": 19,
+    "p97_5": 25.0,
+    "p99": 31,
+    "p99_9": 162.0,
+    "p99_99": 180,
+    "p99_999": 180,
+    "totalCount": 106506
+  },
+  "requests": {
+    "average": 3550.2,
+    "mean": 3550.2,
+    "stddev": 120.5,
+    "min": 2840.16,
+    "max": 3905.2200000000003,
+    "total": 106506,
+    "sent": 106506,
+    "p0_001": 2840.16,
+    "p50": 3550.2,
+    "p97_5": 3727.71,
+    "p99": 3905.2200000000003
+  },
+  "throughput": {
+    "average": 1817702.4,
+    "mean": 1817702.4,
+    "stddev": 1000,
+    "min": 1,
+    "max": 2,
+    "total": 54531072
+  }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=api
+
+[Service]
+WorkingDirectory=/srv/api
+Environment=DB_PASSWORD=not-a-real-password
+ExecStart=/usr/bin/npm start
+
+[Install]
+WantedBy=multi-user.target

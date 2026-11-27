@@ -1,0 +1,25 @@
+{
+  "name": "nodejs-backend-skills",
+  "displayName": "Node.js Backend Skills",
+  "version": "0.1.0",
+  "description": "Agent Skills for Node.js backends: security review, package.json and npm audit triage, error handling with problem details, pino logging and OpenTelemetry, validated env config, API performance and profiling, BullMQ background jobs, and deployment with Docker, PM2 and systemd.",
+  "author": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "homepage": "https://github.com/saizul/nodejs-backend-skills",
+  "repository": "https://github.com/saizul/nodejs-backend-skills",
+  "license": "MIT",
+  "keywords": [
+    "nodejs",
+    "express",
+    "fastify",
+    "nestjs",
+    "hono",
+    "security",
+    "pino",
+    "opentelemetry",
+    "bullmq",
+    "docker"
+  ]
+}

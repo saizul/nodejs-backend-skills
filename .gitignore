@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Release artifacts (built by .github/workflows/release.yml)
+dist/
+
+# Local load-test results and profiles
+profiles/
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+
+# Never commit credentials
+.env
+.env.*
+!.env.example
+!**/.env.example
+# Fixture projects need their (fake) .env files
+!tests/fixtures/**/.env
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

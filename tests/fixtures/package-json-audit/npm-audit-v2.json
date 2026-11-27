@@ -1,0 +1,43 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "lodash": {
+      "name": "lodash", "severity": "high", "isDirect": true,
+      "via": [{"source": 1001, "name": "lodash", "dependency": "lodash", "title": "Prototype Pollution in lodash",
+               "url": "https://github.com/advisories/GHSA-0000-0000-0001", "severity": "high", "range": "<4.17.21"}],
+      "effects": [], "range": "<4.17.21", "nodes": ["node_modules/lodash"], "fixAvailable": true
+    },
+    "semver": {
+      "name": "semver", "severity": "moderate", "isDirect": false,
+      "via": [{"source": 1002, "name": "semver", "dependency": "semver", "title": "semver vulnerable to Regular Expression Denial of Service",
+               "url": "https://github.com/advisories/GHSA-0000-0000-0002", "severity": "moderate", "range": "<5.7.2"}],
+      "effects": ["old-cli"], "range": "<5.7.2", "nodes": ["node_modules/old-cli/node_modules/semver"],
+      "fixAvailable": {"name": "old-cli", "version": "3.0.0", "isSemVerMajor": true}
+    },
+    "old-cli": {
+      "name": "old-cli", "severity": "moderate", "isDirect": true, "via": ["semver"], "effects": [],
+      "range": "1.0.0 - 2.9.9", "nodes": ["node_modules/old-cli"],
+      "fixAvailable": {"name": "old-cli", "version": "3.0.0", "isSemVerMajor": true}
+    },
+    "ip": {
+      "name": "ip", "severity": "critical", "isDirect": false,
+      "via": [{"source": 1003, "name": "ip", "dependency": "ip", "title": "ip SSRF improper categorization in isPublic",
+               "url": "https://github.com/advisories/GHSA-0000-0000-0003", "severity": "critical", "range": "<=2.0.1"}],
+      "effects": ["socks"], "range": "*", "nodes": ["node_modules/ip"], "fixAvailable": false
+    },
+    "socks": {
+      "name": "socks", "severity": "critical", "isDirect": false, "via": ["ip"], "effects": [],
+      "range": "*", "nodes": ["node_modules/socks"], "fixAvailable": false
+    },
+    "braces": {
+      "name": "braces", "severity": "low", "isDirect": false,
+      "via": [{"source": 1004, "name": "braces", "dependency": "braces", "title": "Uncontrolled resource consumption in braces",
+               "url": "https://github.com/advisories/GHSA-0000-0000-0004", "severity": "low", "range": "<3.0.3"}],
+      "effects": [], "range": "<3.0.3", "nodes": ["node_modules/braces"], "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {"info": 0, "low": 1, "moderate": 2, "high": 1, "critical": 2, "total": 6},
+    "dependencies": {"prod": 120, "dev": 300, "optional": 2, "peer": 0, "peerOptional": 0, "total": 421}
+  }
+}

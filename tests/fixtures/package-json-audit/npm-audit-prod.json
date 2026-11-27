@@ -1,0 +1,11 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "lodash": {
+      "name": "lodash", "severity": "high", "isDirect": true,
+      "via": [{"source": 1001, "name": "lodash", "title": "Prototype Pollution in lodash", "url": "https://github.com/advisories/GHSA-0000-0000-0001", "severity": "high"}],
+      "range": "<4.17.21", "nodes": ["node_modules/lodash"], "fixAvailable": true
+    }
+  },
+  "metadata": {"vulnerabilities": {"info": 0, "low": 0, "moderate": 0, "high": 1, "critical": 0, "total": 1}}
+}

@@ -1,0 +1,36 @@
+{
+  "name": "nodejs-backend-skills",
+  "description": "Agent Skills for building secure, observable Node.js backends (Express, Fastify, NestJS, Hono).",
+  "owner": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "plugins": [
+    {
+      "name": "nodejs-backend-skills",
+      "source": "./",
+      "description": "Node.js backend security review, package.json and npm audit triage, error handling, logging and OpenTelemetry, env config, API performance, BullMQ jobs and deployment (Docker, PM2, systemd).",
+      "category": "development",
+      "tags": [
+        "nodejs",
+        "express",
+        "fastify",
+        "nestjs",
+        "hono",
+        "security",
+        "observability",
+        "backend"
+      ],
+      "skills": [
+        "./skills/node-security-review",
+        "./skills/package-json-audit",
+        "./skills/error-handling-patterns",
+        "./skills/logging-and-tracing",
+        "./skills/env-config",
+        "./skills/api-performance",
+        "./skills/background-jobs",
+        "./skills/node-deploy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {"action": "update", "module": "minimist", "target": "1.2.8", "isMajor": false, "resolves": [{"id": 2001, "path": "mkdirp>minimist", "dev": false}]}
+  ],
+  "advisories": {
+    "2001": {"id": 2001, "module_name": "minimist", "severity": "moderate", "title": "Prototype Pollution in minimist",
+             "url": "https://github.com/advisories/GHSA-0000-0000-0005", "vulnerable_versions": "<1.2.6", "patched_versions": ">=1.2.6",
+             "findings": [{"version": "1.2.5", "paths": ["mkdirp>minimist"]}]},
+    "2002": {"id": 2002, "module_name": "node-fetch", "severity": "high", "title": "node-fetch forwards secure headers",
+             "url": "https://github.com/advisories/GHSA-0000-0000-0006", "vulnerable_versions": "<2.6.7", "patched_versions": "<0.0.0",
+             "findings": [{"version": "2.6.1", "paths": ["node-fetch"]}]}
+  },
+  "metadata": {"vulnerabilities": {"info": 0, "low": 0, "moderate": 1, "high": 1, "critical": 0}}
+}

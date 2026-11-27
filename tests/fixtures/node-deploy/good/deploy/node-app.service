@@ -1,0 +1,39 @@
+# /etc/systemd/system/node-app.service
+# sudo useradd --system --home /srv/node-app --shell /usr/sbin/nologin nodeapp
+# sudo systemctl daemon-reload && sudo systemctl enable --now node-app
+[Unit]
+Description=Node.js API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nodeapp
+Group=nodeapp
+WorkingDirectory=/srv/node-app/current
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Secrets: root-owned file, mode 0640, group nodeapp
+EnvironmentFile=/etc/node-app/env
+ExecStart=/usr/bin/node --enable-source-maps dist/server.js
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=20
+KillSignal=SIGTERM
+LimitNOFILE=65536
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=/srv/node-app/shared
+
+[Install]
+WantedBy=multi-user.target

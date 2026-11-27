@@ -1,0 +1,1 @@
+{ "name": "express5-app", "private": true, "dependencies": { "express": "^5.1.0", "pino": "^9.6.0" } }
