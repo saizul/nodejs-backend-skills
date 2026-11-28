@@ -1,6 +1,6 @@
 ---
 name: package-json-audit
-description: Audit a Node.js project's package.json and dependencies - missing or loose engines.node, missing or mixed lockfiles, wildcard/latest/unbounded versions, git/URL dependencies on branches, curl|sh and sudo in npm scripts, postinstall hooks, nodemon/ts-node in start, dev tools and @types in dependencies, duplicates, deprecated packages (request, bull, csurf), accidental publishing, and installed packages that run install scripts - plus triage of `npm audit --json` (npm 7+ and npm 6/pnpm formats) into auto-fix, breaking upgrade, no-fix and dev-only groups. Use when the user asks to review package.json, fix npm audit warnings, harden the supply chain, prepare dependencies for production or CI, or asks "which of these vulnerabilities matter?".
+description: Audit a Node.js project's package.json and dependencies - missing or loose engines.node, missing, mixed or out-of-sync lockfiles (package-lock.json that would make npm ci fail), wildcard/latest/unbounded versions, git/URL dependencies on branches, curl|sh and sudo in npm scripts, postinstall hooks, nodemon/ts-node in start, dev tools and @types in dependencies, duplicates, deprecated packages (request, bull, csurf), accidental publishing, and installed packages that run install scripts - plus triage of `npm audit --json` (npm 7+ and npm 6/pnpm formats) into auto-fix, breaking upgrade, no-fix and dev-only groups. Use when the user asks to review package.json, fix npm audit warnings, harden the supply chain, prepare dependencies for production or CI, or asks "which of these vulnerabilities matter?".
 license: MIT
 compatibility: Python 3.8+ standard library only. Reads files; never runs npm or contacts a registry (you run npm audit).
 metadata:
@@ -70,6 +70,7 @@ Paths below are relative to this skill's folder (in Claude Code: `${CLAUDE_SKILL
 package.json audit: api - 2 high, 3 medium, 4 low
 HIGH  lockfile.missing          commit package-lock.json, use npm ci in CI and Docker
 HIGH  dependencies.lodash       'latest' -> "^4.17.21"
+MED   dependencies.zod        '^3.23.0' in package.json, '^3.22.0' in the lockfile -> npm install, commit both
 MED   scripts.start             nodemon in production -> "node dist/server.js"
 LOW   dependencies.typescript   move to devDependencies
 

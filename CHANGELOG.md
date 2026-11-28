@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `package-json-audit`: `audit_package_json.py` reports `lockfile.out_of_sync` (medium)
+  when the root entry of a v2/v3 `package-lock.json` lists different ranges than
+  `package.json` (added, removed or changed dependencies), or the lockfile is not valid
+  JSON, so a stale lockfile is caught before `npm ci` fails in CI or Docker.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

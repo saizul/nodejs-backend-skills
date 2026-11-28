@@ -4,6 +4,7 @@
 Checks:
   engines.missing / engines.loose        no or unbounded "engines.node"
   lockfile.missing / lockfile.multiple   no lockfile, or lockfiles from several managers
+  lockfile.out_of_sync                   package-lock.json root disagrees with package.json (npm ci fails)
   version.unbounded                      "*", "latest", "", "x", ">=1" without an upper bound
   version.url                            git/http/file/github: dependencies (unpinned commit = mutable)
   scripts.pipe_to_shell                  curl/wget ... | sh in an npm script
@@ -166,6 +167,8 @@ def audit(pkg: dict, folder: Path | None, scan_node_modules: bool = False) -> li
                     "commit package-lock.json (or pnpm-lock.yaml / yarn.lock) and install with npm ci",
                 )
             )
+        if "package-lock.json" in present:
+            out += npm_lock_drift(pkg, folder / "package-lock.json")
         managers = {LOCKFILES[n] for n in present}
         if len(managers) > 1:
             add(
@@ -286,6 +289,57 @@ def audit(pkg: dict, folder: Path | None, scan_node_modules: bool = False) -> li
 
     if scan_node_modules and folder is not None:
         out += node_modules_scripts(folder / "node_modules")
+    return out
+
+
+LOCK_FIELDS = ("dependencies", "devDependencies", "optionalDependencies")
+
+
+def npm_lock_drift(pkg: dict, lock_path: Path) -> list[Finding]:
+    """Compare package.json ranges with the root entry of a v2/v3 package-lock.json.
+
+    npm records the ranges from package.json under packages[""]; `npm ci` refuses to
+    install when they differ, so a stale lockfile breaks CI and Docker builds.
+    """
+    try:
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return [
+            Finding(
+                "lockfile.out_of_sync",
+                "medium",
+                "package-lock.json",
+                "package-lock.json is not valid JSON (merge conflict markers?)",
+                "resolve the conflict and run npm install to regenerate it",
+            )
+        ]
+    root = (lock.get("packages") or {}).get("") if isinstance(lock, dict) else None
+    if not isinstance(root, dict):
+        return []  # lockfileVersion 1 has no root entry; nothing reliable to compare
+    out = []
+    for field in LOCK_FIELDS:
+        want = pkg.get(field) or {}
+        have = root.get(field) or {}
+        if not isinstance(want, dict) or not isinstance(have, dict):
+            continue
+        for name in sorted(set(want) | set(have)):
+            if name not in have:
+                problem = f"'{name}' is in package.json {field} but not in the lockfile"
+            elif name not in want:
+                problem = f"'{name}' is in the lockfile {field} but no longer in package.json"
+            elif str(want[name]) != str(have[name]):
+                problem = f"'{name}' is '{want[name]}' in package.json but '{have[name]}' in the lockfile"
+            else:
+                continue
+            out.append(
+                Finding(
+                    "lockfile.out_of_sync",
+                    "medium",
+                    f"{field}.{name}",
+                    problem + "; npm ci will refuse to install",
+                    "run npm install and commit package.json together with package-lock.json",
+                )
+            )
     return out
 
 

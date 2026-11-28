@@ -150,3 +150,51 @@ def test_triage_cli(tmp_path):
     assert r.returncode == 1
     write(tmp_path, "bad.json", "{not json")
     assert run_script(SKILL, "triage_npm_audit.py", str(tmp_path / "bad.json")).returncode == 2
+
+
+def _lock(root):
+    return json.dumps({"name": "x", "lockfileVersion": 3, "packages": {"": root}})
+
+
+def test_lockfile_out_of_sync(tmp_path):
+    pkg = {
+        "name": "x",
+        "private": True,
+        "dependencies": {"zod": "^3.23.0", "pino": "^9.0.0"},
+        "devDependencies": {"vitest": "^2.0.0"},
+    }
+    write(tmp_path, "package.json", json.dumps(pkg))
+    write(
+        tmp_path,
+        "package-lock.json",
+        _lock({"name": "x", "dependencies": {"zod": "^3.22.0", "express": "^4.19.0"}, "devDependencies": {}}),
+    )
+    pkg, folder = mod.load(tmp_path)
+    drift = {f.where: f.message for f in mod.audit(pkg, folder) if f.rule == "lockfile.out_of_sync"}
+    assert set(drift) == {
+        "dependencies.zod",
+        "dependencies.pino",
+        "dependencies.express",
+        "devDependencies.vitest",
+    }
+    assert "'^3.23.0' in package.json but '^3.22.0'" in drift["dependencies.zod"]
+    assert "no longer in package.json" in drift["dependencies.express"]
+
+
+def test_lockfile_in_sync_and_v1_are_quiet(tmp_path):
+    deps = {"zod": "^3.23.0"}
+    write(tmp_path, "package.json", json.dumps({"name": "x", "private": True, "dependencies": deps}))
+    write(tmp_path, "package-lock.json", _lock({"name": "x", "dependencies": deps}))
+    pkg, folder = mod.load(tmp_path)
+    assert "lockfile.out_of_sync" not in {f.rule for f in mod.audit(pkg, folder)}
+    write(tmp_path, "package-lock.json", json.dumps({"lockfileVersion": 1, "dependencies": {}}))
+    assert "lockfile.out_of_sync" not in {f.rule for f in mod.audit(pkg, folder)}
+
+
+def test_lockfile_conflict_markers_cli(tmp_path):
+    write(tmp_path, "package.json", json.dumps({"name": "x", "private": True, "engines": {"node": ">=22"}}))
+    write(tmp_path, "package-lock.json", '{\n<<<<<<< HEAD\n  "name": "x"\n')
+    r = run_script(SKILL, "audit_package_json.py", str(tmp_path), "--json")
+    assert r.returncode == 1
+    rules = [f["rule"] for f in json.loads(r.stdout)["packages"][0]["findings"]]
+    assert "lockfile.out_of_sync" in rules

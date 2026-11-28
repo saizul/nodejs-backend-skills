@@ -5,6 +5,7 @@
 | `engines.missing` | medium | CI, Docker and teammates silently use different Node majors | `"engines": { "node": ">=22" }`; `.npmrc`: `engine-strict=true`; match `.nvmrc`/Dockerfile |
 | `engines.loose` | low | `*` documents nothing | Lowest LTS you test |
 | `lockfile.missing` | high | Every install resolves new transitive versions, including a hijacked one | Commit the lockfile; `npm ci` (fails if lock and package.json disagree) |
+| `lockfile.out_of_sync` | medium | `package-lock.json` (v2/v3) records different ranges than `package.json`, so `npm ci` exits with an error in CI and Docker | `npm install`, then commit both files in the same change |
 | `lockfile.multiple` | medium | Two managers drift apart | Delete extra lockfiles; `"packageManager": "npm@10.9.2"`; `corepack enable` |
 | `version.unbounded` | high (deps) | `*`, `latest`, `>=x` pull future majors on fresh installs/`npm update` | `^x.y.z` and the lockfile |
 | `version.url` | medium | `github:org/repo#main` changes without a version bump; no integrity in some managers | Pin a commit SHA or publish to a registry |
